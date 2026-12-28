@@ -17,7 +17,6 @@ Question 1:
 
 ### Output
 
-```
 Valid scores
 bool(true)
 bool(true)
@@ -39,7 +38,6 @@ Name: Abena Owusu
 DCIT 203 score: 78
 bool(false)
 ID must be 8 digits
-```
 
 ### private and readonly
 
