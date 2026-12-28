@@ -4,7 +4,7 @@ Name: Alberta Abena Dentaa Owusu
 
 Student ID: 22480142
 
-Repository: https://github.com/AlbertaOwusu-22480142/dcit201-assignment2-php-22480142.git
+Repository: https://github.com/AlbertaOwusu-22480142/dcit201-assignment2-php-22480142
 
 ## How to run
 
@@ -17,6 +17,7 @@ Question 1:
 
 ### Output
 
+```
 Valid scores
 bool(true)
 bool(true)
@@ -38,6 +39,7 @@ Name: Abena Owusu
 DCIT 203 score: 78
 bool(false)
 ID must be 8 digits
+```
 
 ### private and readonly
 
