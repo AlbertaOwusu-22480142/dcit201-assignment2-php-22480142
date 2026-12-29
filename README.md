@@ -47,6 +47,44 @@ ID must be 8 digits
 
 `$studentId` is public and readonly because other code needs to see the ID, but nobody should change it after the record is created. `$scores` is private because scores must only be added through `addScore()`, which checks them first. It can't be readonly because new scores are added over time.
 
+## Question 2: Inheritance
+
+Run:
+
+    cd q2-inheritance
+    php index.php
+
+### Output
+
+```
+Jasmine Rice 5kg (FD-001) - GHS 120.00 - Expires: 2027-06-30
+Fresh Milk 1L (FD-002) - GHS 25.00 - Expires: 2026-11-15
+Samsung TV (EL-001) - GHS 3,500.00 - Warranty: 24 months
+Tecno Spark (PH-001) - GHS 1,500.00 - Warranty: 12 months - Storage: 128GB
+Is rice expired?
+bool(false)
+Is milk expired?
+bool(true)
+After 10% discount
+Tecno Spark (PH-001) - GHS 1,350.00 - Warranty: 12 months - Storage: 128GB
+Is the phone a Product?
+bool(true)
+ElectronicItem
+Product
+```
+
+### $this->name and $this->sku
+
+`SmartPhone` can use `$this->name` because it is `protected`, so subclasses can access it. It can't use `$this->sku` because it is `private`, so only code inside `Product` can access it. `SmartPhone` can still get the SKU with `getSku()`.
+
+### Overriding getSku()
+
+```
+Fatal error: Cannot override final method Product::getSku()
+```
+
+`getSku()` is declared `final` in `Product`, so no subclass can override it. PHP stops the program with a fatal error.
+
 ## AI use
 
-I used claude for grammer,fixing errors and understanding concepts.
+I used claude for grammer,fixing errors and understanding concepts in Q1,Q2.
