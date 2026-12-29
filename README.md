@@ -109,6 +109,47 @@ Phone number must be 10 digits
 
 To support a gift voucher, I would add a `GiftVoucher` class that implements `PaymentMethod`, with its own `getName()` and `getFee()`, and load it where it is used. I would not need to change `checkout()`, the interface or the other payment classes.
 
+## Question 4: Abstraction
+
+Run:
+
+    cd q4-abstraction
+    php index.php
+
+### Output
+
+```
+Name,ID,Score
+Ama,11111111,85
+Kofi,22222222,72
+Esi,33333333,64
+Records: 3
+Generated on 2026-12-29
+
+# Lab Scores
+
+| Name | ID | Score |
+| --- | --- | --- |
+| Ama | 11111111 | 85 |
+| Kofi | 22222222 | 72 |
+| Esi | 33333333 | 64 |
+
+Records: 3
+Generated on 2026-12-29
+
+Saved: output/lab-scores.csv
+Saved: output/lab-scores.md
+Cannot instantiate abstract class ReportExporter
+```
+
+### final and abstract
+
+`export()` is `final` because the steps (header, rows, footer) must be the same for every report, so subclasses can't change them. `formatHeader()` and `formatRow()` are `abstract` because each format is different, so every subclass must write its own.
+
+### Interface, abstract class and trait
+
+The interface `Exportable` lists the methods an exporter must have. The abstract class `ReportExporter` holds the shared code and steps, and can't be created on its own. The trait `Timestampable` is a reusable method, `stamp()`, that any class can use.
+
 ## AI use
 
-I used claude for grammer,fixing errors and understanding concepts in Q1,Q2, Q3.
+I used claude for grammer,fixing errors and understanding concepts in Q1,Q2, Q3,Q4.
